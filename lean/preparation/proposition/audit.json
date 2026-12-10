@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient of degree four is free, as in Section 4.3 and its reconstruction formula. The paper calls its earlier zero choice a normalization.",
+      "clause": "quintic-family",
+      "conclusion": "The same polynomial contributes the matrix potential and the separation polynomial at every level.",
+      "definitions": "The leading term is the fifth power with coefficient one. The remaining terms run from degree four to the constant term.",
+      "dependencies": "Section 4.1 sets the companion construction and degree convention. Section 4.3 fixes the rational multiplier and quintic case.",
+      "hypotheses": "The fixed values of the dimension and degree parameters give a quintic and a linear multiplier equal to the variable.",
+      "nonvacuity": "The monic polynomial with roots negative five through negative one is one admissible choice of coefficients.",
+      "quantifiers": "All five lower coefficients of a real monic quintic are universally quantified. This ranges over every quintic allowed by the source.",
+      "scope_and_credit": "The system parameters come from Sections 4.1 and 4.3 of the preprint by Bolsinov, Konyaev and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quintic with a repeated root of its own, a zero constant term, or fewer than five distinct real zeros lies outside the parameters in Section 4.3.",
+      "clause": "root-hypotheses",
+      "conclusion": "The classification applies under both restrictions. A monic quintic with five distinct zeros has degree exactly five and those exhaust its zeros.",
+      "definitions": "An injective map from a five-element index type supplies five pairwise distinct real zeros of the quintic.",
+      "dependencies": "Polynomial evaluation represents the root equalities, and the leading term in the preceding clause fixes the polynomial degree.",
+      "hypotheses": "The constant coefficient is strictly positive and all five of the displayed polynomial zeros are distinct and real.",
+      "nonvacuity": "The product of the five monic linear factors with roots negative five through negative one has constant coefficient one hundred twenty.",
+      "quantifiers": "The restrictions apply to every chosen tuple of coefficients before either level value is quantified.",
+      "scope_and_credit": "The restrictions occur immediately before the real case in Section 4.3. They apply to c before the level polynomial is formed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix and identity remain independent on the nonpole spectral diagonal because the upper right entry of the matrix is one.",
+      "clause": "companion-potential",
+      "conclusion": "Expanding the matrix polynomial times the inverse in the matrix and identity basis yields the two coefficient functions written in Lean.",
+      "definitions": "The companion matrix squares to negative w times itself minus z times the identity. Its inverse is the negative of the matrix plus w times the identity, divided by z.",
+      "dependencies": "Sections 4.1 and 4.3 specify the matrix polynomial identity. Polynomial reduction by the characteristic equation extends the coefficient formulas across the diagonal.",
+      "hypotheses": "The rational potential applies for nonzero z, so the matrix is invertible and the scalar denominators are nonzero.",
+      "nonvacuity": "At w equal to zero and z equal to negative one the matrix is invertible and has two distinct real eigenvalues.",
+      "quantifiers": "The two potential coefficients are functions of both real base coordinates for each fixed tuple of polynomial coefficients.",
+      "scope_and_credit": "These are the coefficients of the original authors’ rational potential in companion coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both formulas remain smooth at nonpole points where the real eigenvalues coincide, using the original phase coordinates.",
+      "clause": "momentum-map",
+      "conclusion": "The first component adds the first potential coefficient to the kinetic Hamiltonian. The second subtracts the second coefficient from the given quadratic integral.",
+      "definitions": "Coordinates zero and one are w and z. Coordinates two and three are the conjugate momenta p one and p two, in that order.",
+      "dependencies": "The sign of the second component follows the convention f equals negative H one in Section 4.1.",
+      "hypotheses": "The rational potential terms are smooth on the nonpole region and the kinetic terms are polynomial in the companion phase coordinates.",
+      "nonvacuity": "For zero momenta the components reduce to the two signed potential values at every nonpole base point.",
+      "quantifiers": "The Hamiltonian and first integral are evaluated at the same point in the four-dimensional real phase space.",
+      "scope_and_credit": "The quadratic terms and the signs of both potentials come from the paper’s explicit companion momentum map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly positive discriminant gives the separated coordinate chart. The zero discriminant stratum is retained in the original companion coordinates.",
+      "clause": "real-spectrum-domain",
+      "conclusion": "The rank is computed for the ambient differential on the smooth open nonpole phase space, including on the spectral diagonal.",
+      "definitions": "The discriminant of the companion matrix is w squared minus four times z. Its nonnegativity is the real spectrum condition.",
+      "dependencies": "Section 4.1 gives the discriminant. The real case in Section 4.2 and Figure 9 identify the diagonal, and Section 4.3 identifies the pole.",
+      "hypotheses": "Nonzero z excludes the potential pole. Equality of the discriminant to zero is allowed at every nonpole phase point.",
+      "nonvacuity": "Base points with w equal to zero and z equal to negative one lie in the strict region. Base points with w equal to two and z equal to one lie on the nonpole diagonal.",
+      "quantifiers": "The witness ranges over phase points with two real base coordinates and two real momentum coordinates.",
+      "scope_and_credit": "The domain is the real-spectrum portion of the original authors’ Section 4.3 system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty common fiber has no witness. A single singular point suffices on a fiber that may also have regular points.",
+      "clause": "singular-level",
+      "conclusion": "At the witness point the two covectors admit a zero linear combination whose two coefficients are not both zero.",
+      "definitions": "The rank of the derivative of a two-component map is below two precisely when its component covectors are linearly dependent.",
+      "dependencies": "Section 12 defines singularity by rank drop. On the nonpole open domain the polynomial and rational component expressions admit the stated Fréchet derivatives.",
+      "hypotheses": "The point must lie in the real-spectrum nonpole domain and simultaneously attain both prescribed level values.",
+      "nonvacuity": "The disjunction on the two coefficients excludes the trivial zero combination, so the witness tests genuine rank drop.",
+      "quantifiers": "For the specified real level pair there must exist at least one point of the common fiber and a real linear relation between its two differentials.",
+      "scope_and_credit": "This instantiates the paper’s rank definition for the real joint levels asked for in the first sentence of Problem 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separation polynomial at zero is the negative of the positive constant coefficient. The equality with the derivative includes multiplicities two and higher.",
+      "clause": "real-multiple-root-classification",
+      "conclusion": "Both directions are present. A singular joint level yields a real zero shared by the polynomial and its derivative, and any such real zero yields a singular point on that level.",
+      "definitions": "The separation polynomial is the level h times the square of the variable, minus the level f times the variable, minus the source quintic.",
+      "dependencies": "The separation expression occurs in Section 4.3 immediately before Problem 14. A shared zero with the formal derivative represents a multiple root over the reals.",
+      "hypotheses": "The quintic restrictions and the singular-level domain apply. The leading quintic term ensures the separation polynomial cannot vanish identically.",
+      "nonvacuity": "The positive constant term excludes a root at the pole. Any common real zero of the polynomial and derivative is a genuine repeated root of a degree-five polynomial.",
+      "quantifiers": "For each admissible polynomial the equivalence holds for every pair of real levels. The multiplicity witness is one real number.",
+      "scope_and_credit": "This gives a complete answer to the classification asked in the first sentence. The second sentence proposes a root-collision test without specifying a root field.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06ddb5abba8744e4810837147dcd738cf7573640f42424eb346f406e9e84b34b",
+  "repository": "lean4human/L4H-20261210-215935-92BC-BKMProblem14SingularLevelClassification",
+  "reviewer_operation": "site-review-R7-uanEvv_uLRVoU2HF09oGseQP5m5bDvkBcRO9K0uA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states a full answer to the first sentence of Problem 14 in Section 4.3. The target preserves the parameter family, both companion integrals and their signs, the nonpole real-spectrum region including its diagonal, the ambient rank test on a common fiber, and both directions of the classification for every real level pair. The criterion uses a multiple real root of the separation polynomial displayed in the original question. The authors’ complex-spectrum question and the independent topology and wall-dynamics questions have their own published locations.",
+  "source_digest": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c",
+  "target_id": "proposition"
+}

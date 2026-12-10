@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $N=2$, $n=1$, $d=1$ and $m(\\lambda)=\\lambda$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree $5$ with five distinct real roots and $c(0)>0$. Use the companion phase coordinates $(w,z,p_1,p_2)$, with $p_1,p_2$ conjugate to $w,z$. Define the potential coefficients $g_1,g_2$ and the momentum map by",
+      "id": "quintic-family",
+      "lean_fragment": "  ∀ a4 a3 a2 a1 a0 : ℝ,\n    let c : Polynomial ℝ :=\n      Polynomial.X ^ 5 + Polynomial.C a4 * Polynomial.X ^ 4 +\n        Polynomial.C a3 * Polynomial.X ^ 3 + Polynomial.C a2 * Polynomial.X ^ 2 +\n        Polynomial.C a1 * Polynomial.X + Polynomial.C a0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $N=2$, $n=1$, $d=1$ and $m(\\lambda)=\\lambda$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree $5$ with five distinct real roots and $c(0)>0$. Use the companion phase coordinates $(w,z,p_1,p_2)$, with $p_1,p_2$ conjugate to $w,z$. Define the potential coefficients $g_1,g_2$ and the momentum map by",
+      "id": "root-hypotheses",
+      "lean_fragment": "    0 < a0 →\n      (∃ r : Fin 5 → ℝ, Function.Injective r ∧ ∀ i, c.eval (r i) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $N=2$, $n=1$, $d=1$ and $m(\\lambda)=\\lambda$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree $5$ with five distinct real roots and $c(0)>0$. Use the companion phase coordinates $(w,z,p_1,p_2)$, with $p_1,p_2$ conjugate to $w,z$. Define the potential coefficients $g_1,g_2$ and the momentum map by\n$$M=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad c(M)M^{-1}=g_1M+g_2I,$$",
+      "id": "companion-potential",
+      "lean_fragment": "    let g₁ (w z : ℝ) : ℝ :=\n      -(w ^ 3) + 2 * w * z + a4 * (w ^ 2 - z) - a3 * w + a2 - a0 / z\n    let g₂ (w z : ℝ) : ℝ :=\n      z ^ 2 - w ^ 2 * z + a4 * w * z - a3 * z + a1 - (a0 * w) / z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\nH&=\\tfrac12(2p_1p_2+wp_2^2)+g_1,\\\\\nF&=\\tfrac12(-p_1^2-2wp_1p_2+(z-w^2)p_2^2)-g_2.\n\\end{aligned}$$",
+      "id": "momentum-map",
+      "lean_fragment": "    let hamiltonian (x : Fin 4 → ℝ) : ℝ :=\n      (2 * x 2 * x 3 + x 0 * (x 3) ^ 2) / 2 + g₁ (x 0) (x 1)\n    let firstIntegral (x : Fin 4 → ℝ) : ℝ :=\n      (-((x 2) ^ 2) - 2 * x 0 * x 2 * x 3 + (x 1 - (x 0) ^ 2) * (x 3) ^ 2) / 2\n        - g₂ (x 0) (x 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $I$ is the identity. The real-spectrum region has $w^2-4z\\ge 0$ and $z\\ne 0$. The differential is taken in the ambient smooth phase space $z\\ne 0$, also at points on the spectral diagonal $w^2-4z=0$.",
+      "id": "real-spectrum-domain",
+      "lean_fragment": "    let singularLevel (h f : ℝ) : Prop :=\n      ∃ x : Fin 4 → ℝ, x 1 ≠ 0 ∧ 0 ≤ (x 0) ^ 2 - 4 * x 1 ∧\n        hamiltonian x = h ∧ firstIntegral x = f ∧\n          ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n            a • fderiv ℝ hamiltonian x + b • fderiv ℝ firstIntegral x = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine exactly which level values $(h,f)\\in\\mathbb R^2$ yield a singular joint level of $(H,F)$ in the real-spectrum region. A joint level is singular there if it contains a point in that region where $d(H,F)$ has rank less than $2$.",
+      "id": "singular-level",
+      "lean_fragment": "    let singularLevel (h f : ℝ) : Prop :=\n      ∃ x : Fin 4 → ℝ, x 1 ≠ 0 ∧ 0 ≤ (x 0) ^ 2 - 4 * x 1 ∧\n        hamiltonian x = h ∧ firstIntegral x = f ∧\n          ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n            a • fderiv ℝ hamiltonian x + b • fderiv ℝ firstIntegral x = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the classification that the joint level is singular there if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda^2h-\\lambda f-c(\\lambda)$$\nhas a multiple real root, meaning that some $r\\in\\mathbb R$ satisfies $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+      "id": "real-multiple-root-classification",
+      "lean_fragment": "    let separationPolynomial (h f : ℝ) : Polynomial ℝ :=\n      Polynomial.C h * Polynomial.X ^ 2 - Polynomial.C f * Polynomial.X - c\n    0 < a0 →\n      (∃ r : Fin 5 → ℝ, Function.Injective r ∧ ∀ i, c.eval (r i) = 0) →\n        ∀ h f : ℝ,\n          singularLevel h f ↔\n            ∃ root : ℝ, (separationPolynomial h f).eval root = 0 ∧\n              (separationPolynomial h f).derivative.eval root = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a0402f3a597bba871fe6e60e16866218a71f363",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for both directions of the classification by real multiple roots of the separation polynomial. It uses the ambient differential at every allowed phase point, including points with coincident eigenvalues.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev jointly asked for the classification in the first sentence of Problem 14, in Section 4.3 of their 2026 preprint.",
+      "motivation": "The critical values of the momentum map identify which joint levels are singular in the real-spectrum region. A criterion based on one polynomial also covers levels with singular points on the spectral diagonal.",
+      "statement": "Determine exactly which level values $(h,f)\\in\\mathbb R^2$ yield a singular joint level of $(H,F)$ in the real-spectrum region. A joint level is singular there if it contains a point in that region where $d(H,F)$ has rank less than $2$.\n\nProve the classification that the joint level is singular there if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda^2h-\\lambda f-c(\\lambda)$$\nhas a multiple real root, meaning that some $r\\in\\mathbb R$ satisfies $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+      "title": "Singular levels of the rational quintic Benenti system"
+    },
+    "zh": {
+      "contribution": "目标要求证明实重根判据的两个方向，并在光滑环境相空间中考察动量映射的微分，包含谱值重合且势仍有定义的点。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在二〇二六年预印本第四点三节第十四题的第一句共同提出此分类问题。",
+      "motivation": "动量映射的临界值决定实谱区域内哪些共同水平是奇异的。用一个分离多项式给出判据，也能涵盖奇异点落在谱对角线上的水平。",
+      "statement": "确定哪些实水平值 $(h,f)\\in\\mathbb R^2$ 使 $(H,F)$ 的共同水平在实谱区域奇异。若共同水平在该区域内含有一点，使得 $d(H,F)$ 的秩小于 $2$，就称它在该区域奇异。\n\n证明如下分类判据。共同水平在该区域奇异，当且仅当分离多项式\n$$P_{h,f}(\\lambda)=\\lambda^2h-\\lambda f-c(\\lambda)$$\n有实重根，即存在 $r\\in\\mathbb R$ 满足 $P_{h,f}(r)=P'_{h,f}(r)=0$。",
+      "title": "有理五次势 Benenti 系统的奇异水平分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215935-92BC-BKMProblem14SingularLevelClassification",
+  "review_scope": {
+    "boundary_cases": "The ambient derivative includes coincident real eigenvalues off the pole. The singular-level predicate requires a point on the fiber, so an empty fiber has no singular witness. The positive constant term rules out a root at zero.",
+    "correspondence": {
+      "conclusion": "For every pair of real levels, a singular joint level in the real-spectrum region exists exactly when the separation polynomial has a multiple real root.",
+      "correspondence": "The Lean target represents the potential coefficients by the companion matrix reduction, the rank drop by a nontrivial linear relation, and a multiple real root by a shared zero with the derivative.",
+      "definitions": "The companion matrix, rational potential, kinetic expressions and signs of the two momentum components come from Sections 4.1 and 4.3. Section 12 defines singularity by the ambient rank drop.",
+      "hypotheses": "The multiplier is the variable. The potential uses any real monic quintic with five distinct real roots and a positive constant term.",
+      "reviewer": "site-review-R7-uanEvv_uLRVoU2HF09oGseQP5m5bDvkBcRO9K0uA",
+      "scope": "The first sentence of Problem 14 requests the full real-spectrum classification. The second sentence supplies the separation polynomial and proposes a root-collision test with an unspecified root field. Problem 17 poses the corresponding critical-point and critical-value questions in the complex-spectrum region.",
+      "source_statement": "Problem 14 first asks for all level values yielding a singular surface level in the real case of the rational quintic Benenti system."
+    },
+    "dependencies": "The correspondence uses the companion characteristic equation, rational smoothness off the pole, and the polynomial derivative criterion for repeated roots. The target declares the proposition using Mathlib.",
+    "domains": "The polynomial coefficients, level values, phase coordinates, linear-relation coefficients and repeated-root witness are real. The phase point lies over the closed real-spectrum region with the potential pole removed.",
+    "nonvacuity": "A monic quintic with integer roots from negative five through negative one satisfies both polynomial assumptions. The nonpole real-spectrum domain contains points with both strictly positive and zero discriminant.",
+    "preparer": "site-publication-2a0402f3a597bba871fe6e60e16866218a71f363",
+    "reviewer": "site-review-R7-uanEvv_uLRVoU2HF09oGseQP5m5bDvkBcRO9K0uA",
+    "source_sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c",
+    "target_digest": "44b76c8282d5f90e2fb0aa45d154f9e4193978f78f0641f1e6802056b884e0bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.3, real case, Problem 14, first sentence, PDF page 32",
+    "path": "README.md",
+    "prior_credit": "The three credited authors jointly posed the singular-level classification question in Problem 14 of the cited preprint.",
+    "revision": "2a0402f3a597bba871fe6e60e16866218a71f363",
+    "sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c"
+  },
+  "source_digest": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c",
+  "sources": {
+    "README.md": {
+      "sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a4 a3 a2 a1 a0 : ℝ,\n    let c : Polynomial ℝ :=\n      Polynomial.X ^ 5 + Polynomial.C a4 * Polynomial.X ^ 4 +\n        Polynomial.C a3 * Polynomial.X ^ 3 + Polynomial.C a2 * Polynomial.X ^ 2 +\n        Polynomial.C a1 * Polynomial.X + Polynomial.C a0\n    let g₁ (w z : ℝ) : ℝ :=\n      -(w ^ 3) + 2 * w * z + a4 * (w ^ 2 - z) - a3 * w + a2 - a0 / z\n    let g₂ (w z : ℝ) : ℝ :=\n      z ^ 2 - w ^ 2 * z + a4 * w * z - a3 * z + a1 - (a0 * w) / z\n    let hamiltonian (x : Fin 4 → ℝ) : ℝ :=\n      (2 * x 2 * x 3 + x 0 * (x 3) ^ 2) / 2 + g₁ (x 0) (x 1)\n    let firstIntegral (x : Fin 4 → ℝ) : ℝ :=\n      (-((x 2) ^ 2) - 2 * x 0 * x 2 * x 3 + (x 1 - (x 0) ^ 2) * (x 3) ^ 2) / 2\n        - g₂ (x 0) (x 1)\n    let singularLevel (h f : ℝ) : Prop :=\n      ∃ x : Fin 4 → ℝ, x 1 ≠ 0 ∧ 0 ≤ (x 0) ^ 2 - 4 * x 1 ∧\n        hamiltonian x = h ∧ firstIntegral x = f ∧\n          ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n            a • fderiv ℝ hamiltonian x + b • fderiv ℝ firstIntegral x = 0\n    let separationPolynomial (h f : ℝ) : Polynomial ℝ :=\n      Polynomial.C h * Polynomial.X ^ 2 - Polynomial.C f * Polynomial.X - c\n    0 < a0 →\n      (∃ r : Fin 5 → ℝ, Function.Injective r ∧ ∀ i, c.eval (r i) = 0) →\n        ∀ h f : ℝ,\n          singularLevel h f ↔\n            ∃ root : ℝ, (separationPolynomial h f).eval root = 0 ∧\n              (separationPolynomial h f).derivative.eval root = 0\n",
+    "state": "preparing",
+    "target_digest": "44b76c8282d5f90e2fb0aa45d154f9e4193978f78f0641f1e6802056b884e0bc"
+  },
+  "target_id": "proposition"
+}
