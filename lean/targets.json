@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215935-92BC-BKMProblem14SingularLevelClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine exactly which level values $(h,f)\\in\\mathbb R^2$ yield a singular joint level of $(H,F)$ in the real-spectrum region. A joint level is singular there if it contains a point in that region where $d(H,F)$ has rank less than $2$.\n\nProve the classification that the joint level is singular there if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda^2h-\\lambda f-c(\\lambda)$$\nhas a multiple real root, meaning that some $r\\in\\mathbb R$ satisfies $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+          "title": "Singular levels of the rational quintic Benenti system",
+          "value": "The criterion locates the real singular levels through real multiple roots of one polynomial. It connects the real critical values of the momentum map with the separation polynomial, including levels over the spectral diagonal where separated coordinates cease to be a chart."
+        },
+        "zh": {
+          "statement": "确定哪些实水平值 $(h,f)\\in\\mathbb R^2$ 使 $(H,F)$ 的共同水平在实谱区域奇异。若共同水平在该区域内含有一点，使得 $d(H,F)$ 的秩小于 $2$，就称它在该区域奇异。\n\n证明如下分类判据。共同水平在该区域奇异，当且仅当分离多项式\n$$P_{h,f}(\\lambda)=\\lambda^2h-\\lambda f-c(\\lambda)$$\n有实重根，即存在 $r\\in\\mathbb R$ 满足 $P_{h,f}(r)=P'_{h,f}(r)=0$。",
+          "title": "有理五次势 Benenti 系统的奇异水平分类",
+          "value": "这个判据用单个多项式的实重根确定实谱区域内的奇异水平。它把动量映射的实临界值与分离多项式联系起来，并覆盖分离坐标图失效的谱对角线上的临界值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 4.3, real case, Problem 14, first sentence, PDF page 32",
+        "path": "README.md",
+        "prior_credit": "The three credited authors jointly posed the singular-level classification question in Problem 14 of the cited preprint.",
+        "revision": "2a0402f3a597bba871fe6e60e16866218a71f363",
+        "sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c"
+      },
+      "state": "preparing",
+      "target_digest": "44b76c8282d5f90e2fb0aa45d154f9e4193978f78f0641f1e6802056b884e0bc"
+    }
+  }
 }
