@@ -24,6 +24,30 @@
           "value": "这个判据用单个多项式的实重根确定实谱区域内的奇异水平。它把动量映射的实临界值与分离多项式联系起来，并覆盖分离坐标图失效的谱对角线上的临界值。"
         }
       },
+      "review": {
+        "boundary_cases": "The ambient derivative includes coincident real eigenvalues off the pole. The singular-level predicate requires a point on the fiber, so an empty fiber has no singular witness. The positive constant term rules out a root at zero.",
+        "correspondence": {
+          "conclusion": "For every pair of real levels, a singular joint level in the real-spectrum region exists exactly when the separation polynomial has a multiple real root.",
+          "correspondence": "The Lean target represents the potential coefficients by the companion matrix reduction, the rank drop by a nontrivial linear relation, and a multiple real root by a shared zero with the derivative.",
+          "definitions": "The companion matrix, rational potential, kinetic expressions and signs of the two momentum components come from Sections 4.1 and 4.3. Section 12 defines singularity by the ambient rank drop.",
+          "hypotheses": "The multiplier is the variable. The potential uses any real monic quintic with five distinct real roots and a positive constant term.",
+          "reviewer": "site-review-R7-uanEvv_uLRVoU2HF09oGseQP5m5bDvkBcRO9K0uA",
+          "scope": "The first sentence of Problem 14 requests the full real-spectrum classification. The second sentence supplies the separation polynomial and proposes a root-collision test with an unspecified root field. Problem 17 poses the corresponding critical-point and critical-value questions in the complex-spectrum region.",
+          "source_statement": "Problem 14 first asks for all level values yielding a singular surface level in the real case of the rational quintic Benenti system."
+        },
+        "dependencies": "The correspondence uses the companion characteristic equation, rational smoothness off the pole, and the polynomial derivative criterion for repeated roots. The target declares the proposition using Mathlib.",
+        "domains": "The polynomial coefficients, level values, phase coordinates, linear-relation coefficients and repeated-root witness are real. The phase point lies over the closed real-spectrum region with the potential pole removed.",
+        "evidence": {
+          "audit_sha256": "5744d0478bcf50fcd6b3039d4598b8e5dfe4b8ac3853381bef27ac1888ed0be8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06ddb5abba8744e4810837147dcd738cf7573640f42424eb346f406e9e84b34b"
+        },
+        "nonvacuity": "A monic quintic with integer roots from negative five through negative one satisfies both polynomial assumptions. The nonpole real-spectrum domain contains points with both strictly positive and zero discriminant.",
+        "preparer": "site-publication-2a0402f3a597bba871fe6e60e16866218a71f363",
+        "reviewer": "site-review-R7-uanEvv_uLRVoU2HF09oGseQP5m5bDvkBcRO9K0uA",
+        "source_sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c",
+        "target_digest": "44b76c8282d5f90e2fb0aa45d154f9e4193978f78f0641f1e6802056b884e0bc"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "2a0402f3a597bba871fe6e60e16866218a71f363",
         "sha256": "6fee1e7511b4cd3d25f643f30c613f7c33c7c07ff3a0dfdd22609bb8bba8d79c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44b76c8282d5f90e2fb0aa45d154f9e4193978f78f0641f1e6802056b884e0bc"
     }
   }
